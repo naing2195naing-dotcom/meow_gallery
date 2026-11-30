@@ -1,9 +1,25 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+
+puts "seedの実行を開始"
+
+if Rails.env.development?
+  sample_users = [
+    { name: "Luna", email: "luna@example.com", image: "sample-user1.png" },
+    { name: "Momo", email: "momo@example.com", image: "sample-user2.png" },
+    { name: "Oliver", email: "oliver@example.com", image: "sample-user3.png" }
+  ]
+
+  sample_users.each do |data|
+    User.find_or_create_by!(email_address: data[:email]) do |user|
+      user.name = data[:name]
+      user.password = ENV.fetch("SEED_USER_PASSWORD")
+
+      user.profile_image.attach(
+        io: File.open(Rails.root.join("db", "fixtures", data[:image])),
+        filename: data[:image],
+        content_type: "image/png"
+      )
+    end
+  end
+end
+
+puts "seedの実行が完了しました"
