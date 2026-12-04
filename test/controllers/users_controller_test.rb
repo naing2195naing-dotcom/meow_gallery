@@ -46,4 +46,50 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to user_path(@user), status: :see_other
     assert User.exists?(@other_user.id)
   end
+
+
+  test "guest user cannot edit profile" do
+    guest = User.guest
+    sign_in_as(guest)
+
+    get edit_user_path(guest)
+
+    assert_redirected_to user_path(guest), status: :see_other
+    assert_equal "ゲストユーザーの編集・削除はできません。", flash[:alert]
+  end
+
+  test "guest user cannot update profile" do
+    guest = User.guest
+    sign_in_as(guest)
+
+    patch user_path(guest), params: {
+      user: { name: "ChangedGuest" }
+    }
+
+    assert_redirected_to user_path(guest), status: :see_other
+    assert_equal "ゲストユーザー", guest.reload.name
+  end
+
+  test "guest user cannot destroy account" do
+    guest = User.guest
+    sign_in_as(guest)
+
+    assert_no_difference("User.count") do
+      delete user_path(guest)
+    end
+
+    assert_redirected_to user_path(guest), status: :see_other
+    assert User.exists?(guest.id)
+  end
+
+  test "normal user cannot change email to guest email" do
+    original_email = @user.email_address
+
+    patch user_path(@user), params: {
+      user: { email_address: User::GUEST_EMAIL }
+    }
+
+    assert_response :unprocessable_entity
+    assert_equal original_email, @user.reload.email_address
+  end
 end

@@ -1,11 +1,14 @@
 Rails.application.routes.draw do
   resources :users, only: %i[show edit update destroy]
+  resources :posts
   get "/signup", to: "registrations#new", as: :signup
   post "/signup", to: "registrations#create"
 
   get "/login", to: "sessions#new", as: :new_session
   post "/login", to: "sessions#create", as: :session
   delete "/logout", to: "sessions#destroy", as: :logout
+
+  post "/guest_login", to: "sessions#guest_login", as: :guest_login
 
   resources :passwords, param: :token
   root "homes#top"

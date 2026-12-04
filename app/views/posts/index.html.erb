@@ -1,0 +1,70 @@
+
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <h2 class="mb-0">投稿一覧 🐾</h2>
+
+    <% unless Current.user.guest? %>
+      <%= link_to "＋ 新規投稿", new_post_path,
+            class: "btn btn-primary" %>
+    <% end %>
+  </div>
+
+  <% if flash[:notice] %>
+    <div class="alert alert-success"><%= flash[:notice] %></div>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <div class="alert alert-warning"><%= flash[:alert] %></div>
+  <% end %>
+
+  <% if @posts.any? %>
+    <div class="row g-4">
+      <% @posts.each do |post| %>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="meow-card h-100 overflow-hidden">
+            <%= link_to post_path(post) do %>
+              <% if post.image.attached? %>
+                <%= image_tag post.image.variant(resize_to_fill: [600, 450]),
+                      class: "w-100",
+                      style: "aspect-ratio: 4/3; object-fit: cover;",
+                      alt: post.title %>
+              <% end %>
+            <% end %>
+
+            <div class="p-3">
+              <h5 class="fw-bold">
+                <%= link_to post.title, post_path(post),
+                      class: "text-decoration-none text-dark" %>
+              </h5>
+
+              <p class="text-muted small mb-2">
+                投稿者：<%= link_to post.user.name, user_path(post.user) %>
+              </p>
+
+              <p><%= truncate(post.body, length: 80) %></p>
+
+              <small class="text-muted">
+                <%= post.created_at.strftime("%Y/%m/%d") %>
+              </small>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="meow-card text-center p-5">
+      <h3>🐱</h3>
+      <p class="text-muted">まだ投稿がありません。</p>
+
+      <% unless Current.user.guest? %>
+        <%= link_to "最初の投稿をする", new_post_path,
+              class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="text-center mt-4">
+    <%= link_to "ホームへ戻る", root_path,
+          class: "btn btn-outline-secondary" %>
+  </div>
+</div>

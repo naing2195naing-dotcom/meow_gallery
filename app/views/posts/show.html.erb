@@ -1,0 +1,53 @@
+
+<div class="container py-5">
+  <div class="meow-card mx-auto p-4" style="max-width: 800px;">
+
+    <% if flash[:notice] %>
+      <div class="alert alert-success"><%= flash[:notice] %></div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="alert alert-warning"><%= flash[:alert] %></div>
+    <% end %>
+
+    <h2 class="fw-bold mb-3"><%= @post.title %></h2>
+
+    <div class="d-flex justify-content-between flex-wrap mb-3">
+      <span>
+        投稿者：
+        <%= link_to @post.user.name, user_path(@post.user) %>
+      </span>
+
+      <small class="text-muted">
+        <%= @post.created_at.strftime("%Y/%m/%d %H:%M") %>
+      </small>
+    </div>
+
+    <% if @post.image.attached? %>
+      <div class="text-center mb-4">
+        <%= image_tag @post.image.variant(resize_to_limit: [1200, 1200]),
+              class: "img-fluid rounded",
+              alt: @post.title %>
+      </div>
+    <% end %>
+
+    <div class="mb-4" style="overflow-wrap: anywhere;">
+      <%= simple_format(@post.body) %>
+    </div>
+
+    <% if Current.user == @post.user && !Current.user.guest? %>
+      <div class="d-flex gap-2 mb-3">
+        <%= link_to "編集する", edit_post_path(@post),
+              class: "btn btn-outline-primary" %>
+
+        <%= button_to "削除する", post_path(@post),
+              method: :delete,
+              form: { data: { turbo_confirm: "本当に削除しますか？" } },
+              class: "btn btn-outline-danger" %>
+      </div>
+    <% end %>
+
+    <%= link_to "投稿一覧へ戻る", posts_path,
+          class: "btn btn-outline-secondary w-100" %>
+  </div>
+</div>

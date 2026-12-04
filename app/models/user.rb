@@ -1,7 +1,10 @@
 
 class User < ApplicationRecord
+  GUEST_EMAIL = "guest@example.com".freeze
+
   has_secure_password
   has_many :sessions, dependent: :destroy
+  has_many :posts, dependent: :destroy
   has_one_attached :profile_image
 
   validates :name, presence: true
@@ -11,6 +14,17 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   validate :acceptable_profile_image
+
+  def self.guest
+    find_or_create_by!(email_address: GUEST_EMAIL) do |user|
+      user.name = "ゲストユーザー"
+      user.password = SecureRandom.urlsafe_base64(32)
+    end
+  end
+
+  def guest?
+    email_address == GUEST_EMAIL
+  end
 
   private
 

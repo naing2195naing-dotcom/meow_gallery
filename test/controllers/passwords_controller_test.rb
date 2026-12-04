@@ -60,6 +60,41 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_notice "Passwords did not match"
   end
 
+  test "guest user cannot request password reset email" do
+    guest = User.guest
+
+    assert_no_enqueued_emails do
+      post passwords_path, params: {
+        email_address: guest.email_address
+      }
+    end
+
+    assert_redirected_to new_session_path
+  end
+
+  test "guest user cannot access password reset page" do
+    guest = User.guest
+
+    get edit_password_path(guest.password_reset_token)
+
+    assert_redirected_to new_session_path
+    assert_equal "ゲストユーザーのパスワードは変更できません。", flash[:alert]
+  end
+
+  test "guest user cannot reset password" do
+    guest = User.guest
+    token = guest.password_reset_token
+
+    assert_no_changes -> { guest.reload.password_digest } do
+      put password_path(token), params: {
+        password: "NewPassword123!",
+        password_confirmation: "NewPassword123!"
+      }
+    end
+
+    assert_redirected_to new_session_path
+  end
+
   private
     def assert_notice(text)
       assert_select "div", /#{text}/
