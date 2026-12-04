@@ -28,6 +28,9 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
+      - name: Install packages
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libvips42t64
+
       - name: Checkout code
         uses: actions/checkout@v6
 
@@ -38,7 +41,7 @@ jobs:
 
       - name: Scan for security vulnerabilities in JavaScript dependencies
         run: bin/importmap audit
-
+        
   lint:
     runs-on: ubuntu-24.04
     env:
