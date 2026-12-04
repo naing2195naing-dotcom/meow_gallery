@@ -1,7 +1,7 @@
 
 puts "seedの実行を開始"
 
-if Rails.env.development?
+if Rails.env.development? || (Rails.env.production? && ENV["ALLOW_PRODUCTION_SEED"] == "true")
   sample_users = [
     { name: "Luna", email: "luna@example.com", image: "sample-user1.png" },
     { name: "Momo", email: "momo@example.com", image: "sample-user2.png" },
