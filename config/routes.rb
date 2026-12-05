@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resources :users, only: %i[show edit update destroy]
   resources :posts
+  get "search", to: "searches#index", as: :search
   get "/signup", to: "registrations#new", as: :signup
   post "/signup", to: "registrations#create"
 
