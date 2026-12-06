@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
   resources :users, only: %i[show edit update destroy]
-  resources :posts
+  resources :posts do
+  resources :comments, only: %i[create destroy]
+end
+
   get "search", to: "searches#index", as: :search
   get "/signup", to: "registrations#new", as: :signup
   post "/signup", to: "registrations#create"

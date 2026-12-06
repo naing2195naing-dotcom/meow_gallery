@@ -1,4 +1,3 @@
-
 <div class="container py-5">
   <div class="meow-card mx-auto p-4" style="max-width: 800px;">
 
@@ -44,6 +43,79 @@
               method: :delete,
               form: { data: { turbo_confirm: "本当に削除しますか？" } },
               class: "btn btn-outline-danger" %>
+      </div>
+    <% end %>
+
+    <hr class="my-4">
+
+    <h4 class="fw-bold mb-4">
+      💬 コメント（<%= @comments.size %>件）
+    </h4>
+
+    <% if @comments.any? %>
+      <% @comments.each do |comment| %>
+        <div class="border-bottom pb-3 mb-3">
+
+          <div class="d-flex justify-content-between flex-wrap mb-2">
+            <strong>
+              <%= link_to comment.user.name,
+                    user_path(comment.user),
+                    class: "text-decoration-none" %>
+            </strong>
+
+            <small class="text-muted">
+              <%= comment.created_at.strftime("%Y/%m/%d %H:%M") %>
+            </small>
+          </div>
+
+          <div style="overflow-wrap: anywhere;">
+            <%= simple_format(comment.body) %>
+          </div>
+
+          <% if comment.user == Current.user && !Current.user.guest? %>
+            <div class="text-end">
+              <%= button_to "削除",
+                    post_comment_path(@post, comment),
+                    method: :delete,
+                    form: { data: { turbo_confirm: "コメントを削除しますか？" } },
+                    class: "btn btn-sm btn-outline-danger" %>
+            </div>
+          <% end %>
+
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-muted">まだコメントがありません。</p>
+    <% end %>
+
+    <% unless Current.user.guest? %>
+      <div class="mt-4 mb-4">
+
+        <%= form_with model: [@post, @comment], local: true do |f| %>
+
+          <div class="mb-3">
+            <%= f.label :body, "コメントを書く",
+                  class: "form-label fw-bold" %>
+
+            <%= f.text_area :body,
+                  class: "form-control",
+                  rows: 3,
+                  maxlength: 500,
+                  required: true,
+                  placeholder: "コメントを入力してください。" %>
+
+            <small class="text-muted">500文字以内</small>
+          </div>
+
+          <%= f.submit "コメントする",
+                class: "btn btn-outline-secondary" %>
+
+        <% end %>
+
+      </div>
+    <% else %>
+      <div class="alert alert-light mt-4">
+        ゲストユーザーはコメントの閲覧のみ可能です。
       </div>
     <% end %>
 
