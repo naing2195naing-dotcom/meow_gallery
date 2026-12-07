@@ -58,6 +58,17 @@
 
     <% end %>
 
+    <div class="d-grid mt-3">
+      <%= button_to "ゲストログイン（閲覧用）",
+                    guest_login_path,
+                    method: :post,
+                    class: "btn btn-outline-secondary w-100" %>
+    </div>
+
+    <p class="text-center text-muted small mt-2">
+      アカウント登録なしでお試しいただけます。
+    </p>
+
     <div class="text-center mt-3">
       <%= link_to "パスワードをお忘れの方",
                   new_password_path,

@@ -1,0 +1,61 @@
+
+<% if post.errors.any? %>
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      <% post.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: post, local: true do |f| %>
+  <div class="mb-3">
+    <%= f.label :title, "タイトル", class: "form-label fw-bold" %>
+    <%= f.text_field :title,
+          class: "form-control",
+          placeholder: "タイトルを入力してください",
+          maxlength: 100,
+          required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :body, "投稿内容", class: "form-label fw-bold" %>
+    <%= f.text_area :body,
+          class: "form-control",
+          rows: 5,
+          placeholder: "猫ちゃんについて紹介しましょう",
+          maxlength: 1000,
+          required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :image, "猫の写真", class: "form-label fw-bold" %>
+
+    <% if post.persisted? && post.image.attached? && post.image.blob.persisted? %>
+      <div class="mb-3">
+        <%= image_tag post.image,
+              class: "img-fluid rounded",
+              style: "max-height: 250px;" %>
+      </div>
+    <% end %>
+
+    <%= f.file_field :image,
+          class: "form-control",
+          accept: "image/jpeg,image/png,image/webp",
+          required: post.new_record? %>
+
+    <small class="text-muted">
+      JPEG・PNG・WebP形式（最大5MB）
+    </small>
+  </div>
+
+  <div class="d-grid gap-2">
+    <%= f.submit post.new_record? ? "投稿する" : "更新する",
+          class: "btn btn-primary" %>
+
+    <%= link_to "投稿一覧へ戻る",
+          posts_path,
+          class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

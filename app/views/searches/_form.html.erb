@@ -1,0 +1,25 @@
+<% if authenticated? %>
+  <div class="container mt-3">
+    <%= form_with url: search_path,
+          method: :get,
+          local: true,
+          class: "d-flex justify-content-center flex-wrap gap-2" do |f| %>
+
+      <%= f.text_field :keyword,
+            value: params[:keyword],
+            placeholder: "キーワードを入力",
+            class: "form-control",
+            style: "max-width: 280px;",
+            required: true %>
+
+      <%= f.select :target,
+            [["投稿", "post"], ["ユーザー", "user"]],
+            { selected: params[:target] || "post" },
+            { class: "form-select", style: "max-width: 130px;" } %>
+
+      <%= f.submit "検索",
+            class: "btn btn-outline-secondary" %>
+
+    <% end %>
+  </div>
+<% end %>

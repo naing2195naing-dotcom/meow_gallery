@@ -1,0 +1,101 @@
+<div class="container py-5">
+  <h2 class="mb-4">検索結果 🔍</h2>
+
+  <% if @keyword.blank? %>
+    <div class="alert alert-warning">
+      キーワードを入力してください。
+    </div>
+
+  <% elsif @target == "post" %>
+    <p class="mb-4">
+      「<%= @keyword %>」の投稿検索結果：
+      <%= @posts.size %>件
+    </p>
+
+    <% if @posts.any? %>
+      <div class="row g-4">
+        <% @posts.each do |post| %>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="meow-card h-100 overflow-hidden">
+
+              <%= link_to post_path(post) do %>
+                <% if post.image.attached? %>
+                  <%= image_tag post.image.variant(resize_to_fill: [600, 450]),
+                        class: "w-100",
+                        style: "aspect-ratio: 4/3; object-fit: cover;",
+                        alt: post.title %>
+                <% end %>
+              <% end %>
+
+              <div class="p-3">
+                <h5 class="fw-bold">
+                  <%= link_to post.title, post_path(post),
+                        class: "text-decoration-none text-dark" %>
+                </h5>
+
+                <p class="text-muted small">
+                  投稿者：
+                  <%= link_to post.user.name, user_path(post.user) %>
+                </p>
+
+                <p><%= truncate(post.body, length: 80) %></p>
+              </div>
+
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="meow-card text-center p-5">
+        <p class="mb-0">該当する投稿が見つかりませんでした。</p>
+      </div>
+    <% end %>
+
+  <% elsif @target == "user" %>
+    <p class="mb-4">
+      「<%= @keyword %>」のユーザー検索結果：
+      <%= @users.size %>件
+    </p>
+
+    <% if @users.any? %>
+      <div class="row g-4">
+        <% @users.each do |user| %>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="meow-card text-center p-4 h-100">
+
+              <% if user.profile_image.attached? %>
+                <%= image_tag user.profile_image.variant(resize_to_fill: [100, 100]),
+                      class: "rounded-circle mb-3",
+                      alt: user.name %>
+              <% else %>
+                <div class="fs-1 mb-3">🐱</div>
+              <% end %>
+
+              <h5 class="fw-bold"><%= user.name %></h5>
+
+              <%= link_to "プロフィールを見る",
+                    user_path(user),
+                    class: "btn btn-outline-secondary mt-2" %>
+
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="meow-card text-center p-5">
+        <p class="mb-0">該当するユーザーが見つかりませんでした。</p>
+      </div>
+    <% end %>
+
+  <% else %>
+    <div class="alert alert-warning">
+      検索対象を選択してください。
+    </div>
+  <% end %>
+
+  <div class="text-center mt-4">
+    <%= link_to "投稿一覧へ戻る",
+          posts_path,
+          class: "btn btn-outline-secondary" %>
+  </div>
+</div>

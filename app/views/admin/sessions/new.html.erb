@@ -1,0 +1,59 @@
+<div class="row justify-content-center py-5">
+  <div class="col-12 col-md-6 col-lg-5">
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+
+        <h2 class="text-center fw-bold mb-4">
+          管理者ログイン
+        </h2>
+
+        <p class="text-center text-muted mb-4">
+          Meow Gallery 管理者専用ページ
+        </p>
+
+        <%= form_with url: admin_login_path,
+              method: :post, local: true do |f| %>
+
+          <div class="mb-3">
+            <%= f.label :email_address,
+                  "メールアドレス",
+                  class: "form-label" %>
+
+            <%= f.email_field :email_address,
+                  class: "form-control",
+                  required: true,
+                  autocomplete: "username",
+                  placeholder: "メールアドレスを入力" %>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :password,
+                  "パスワード",
+                  class: "form-label" %>
+
+            <%= f.password_field :password,
+                  class: "form-control",
+                  required: true,
+                  autocomplete: "current-password",
+                  placeholder: "パスワードを入力" %>
+          </div>
+
+          <div class="d-grid">
+            <%= f.submit "ログイン",
+                  class: "btn btn-dark" %>
+          </div>
+
+        <% end %>
+
+        <div class="text-center mt-4">
+          <%= link_to "ユーザーサイトへ戻る",
+                root_path,
+                class: "text-muted" %>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

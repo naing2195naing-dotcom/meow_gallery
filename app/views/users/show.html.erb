@@ -1,5 +1,18 @@
+
 <div class="container py-5">
   <div class="meow-card mx-auto" style="max-width: 600px;">
+
+    <% if flash[:alert] %>
+      <div class="alert alert-warning">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <% if flash[:notice] %>
+      <div class="alert alert-success">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
 
     <div class="text-center mb-4">
       <% if @user == Current.user %>
@@ -37,16 +50,27 @@
     </div>
 
     <% if @user == Current.user %>
-      <div class="mb-4">
-        <p class="small text-muted mb-1">メールアドレス</p>
-        <p class="text-break"><%= @user.email_address %></p>
-      </div>
+      <% if @user.guest? %>
 
-      <div class="d-grid">
-        <%= link_to "プロフィール編集",
-                    edit_user_path(@user),
-                    class: "btn btn-meow" %>
-      </div>
+        <div class="alert alert-light border text-center">
+          ゲストユーザーは閲覧のみ可能です。<br>
+          プロフィールの編集・削除はできません。
+        </div>
+
+      <% else %>
+
+        <div class="mb-4">
+          <p class="small text-muted mb-1">メールアドレス</p>
+          <p class="text-break"><%= @user.email_address %></p>
+        </div>
+
+        <div class="d-grid">
+          <%= link_to "プロフィール編集",
+                      edit_user_path(@user),
+                      class: "btn btn-meow" %>
+        </div>
+
+      <% end %>
     <% end %>
 
     <div class="text-center mt-3">
