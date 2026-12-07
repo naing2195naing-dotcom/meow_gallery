@@ -1,4 +1,13 @@
 Rails.application.routes.draw do
+    namespace :admin do
+    root "dashboards#index"
+
+    get "login", to: "sessions#new"
+    post "login", to: "sessions#create"
+    delete "logout", to: "sessions#destroy"
+
+    resources :users, only: %i[index show destroy]
+  end
   resources :users, only: %i[show edit update destroy]
   resources :posts do
   resources :comments, only: %i[create destroy]
