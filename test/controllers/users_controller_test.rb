@@ -92,4 +92,101 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_equal original_email, @user.reload.email_address
   end
+
+    test "should display following list" do
+    @user.following << @other_user
+
+    get following_user_path(@user)
+
+    assert_response :success
+    assert_select "h2", text: /フォロー一覧/
+    assert_select "a[href=?]",
+                  user_path(@other_user), text: "プロフィール"
+    assert_match @other_user.name, response.body
+  end
+
+  test "should display followers list" do
+    @other_user.following << @user
+
+    get followers_user_path(@user)
+
+    assert_response :success
+    assert_select "h2", text: /フォロワー一覧/
+    assert_select "a[href=?]",
+                  user_path(@other_user), text: "プロフィール"
+    assert_match @other_user.name, response.body
+  end
+
+  test "should not display unrelated users" do
+    @user.following << @other_user
+
+    get following_user_path(@user)
+
+    assert_response :success
+    assert_select "a[href=?]",
+                  user_path(users(:one)), count: 0
+  end
+
+  test "should remove unfollowed user from following list" do
+    @user.following << @other_user
+
+    delete user_relationship_path(@other_user)
+
+    get following_user_path(@user)
+
+    assert_response :success
+    assert_select "a[href=?]",
+                  user_path(@other_user), count: 0
+  end
+
+  test "should display empty following list" do
+    get following_user_path(@user)
+
+    assert_response :success
+    assert_match "まだユーザーがいません。", response.body
+  end
+
+  test "should display empty followers list" do
+    get followers_user_path(@user)
+
+    assert_response :success
+    assert_match "まだユーザーがいません。", response.body
+  end
+
+  test "guest can view following and followers lists" do
+    @user.following << @other_user
+    @other_user.following << @user
+
+    sign_out
+    sign_in_as(User.guest)
+
+    get following_user_path(@user)
+    assert_response :success
+
+    get followers_user_path(@user)
+    assert_response :success
+  end
+
+  test "unauthenticated user cannot view connection lists" do
+    sign_out
+
+    get following_user_path(@user)
+    assert_redirected_to new_session_path
+
+    get followers_user_path(@user)
+    assert_redirected_to new_session_path
+  end
+
+  test "should not display other users email addresses" do
+    @user.following << @other_user
+    @other_user.following << @user
+
+    get following_user_path(@user)
+    assert_response :success
+    assert_no_match @other_user.email_address, response.body
+
+    get followers_user_path(@user)
+    assert_response :success
+    assert_no_match @other_user.email_address, response.body
+  end
 end

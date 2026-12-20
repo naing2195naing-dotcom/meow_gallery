@@ -1,4 +1,3 @@
-
 <div class="container py-5">
   <div class="meow-card mx-auto" style="max-width: 600px;">
 
@@ -41,6 +40,66 @@
         <%= @user.name %>
       </h3>
     </div>
+
+    <%= turbo_frame_tag "follow_#{@user.id}" do %>
+
+<div class="d-flex justify-content-center gap-5 mb-4">
+
+  <div class="text-center">
+    <%= link_to following_user_path(@user),
+                class: "text-dark text-decoration-none",
+                data: { turbo_frame: "_top" } do %>
+
+      <h4 class="fw-bold">
+        <%= @user.following.count %>
+      </h4>
+
+      <span class="text-muted">フォロー</span>
+
+    <% end %>
+  </div>
+
+  <div class="text-center">
+    <%= link_to followers_user_path(@user),
+                class: "text-dark text-decoration-none",
+                data: { turbo_frame: "_top" } do %>
+
+      <h4 class="fw-bold">
+        <%= @user.followers.count %>
+      </h4>
+
+      <span class="text-muted">フォロワー</span>
+
+    <% end %>
+  </div>
+
+</div>
+
+      <% unless Current.user.guest? || @user.guest? || Current.user == @user %>
+
+        <div class="text-center mb-4">
+
+          <% if Current.user.following.exists?(@user.id) %>
+
+            <%= button_to "フォロー解除",
+                  user_relationship_path(@user),
+                  method: :delete,
+                  class: "btn btn-outline-secondary w-100" %>
+
+          <% else %>
+
+            <%= button_to "＋ フォローする",
+                  user_relationship_path(@user),
+                  method: :post,
+                  class: "btn btn-primary w-100" %>
+
+          <% end %>
+
+        </div>
+
+      <% end %>
+
+    <% end %>
 
     <hr class="my-4">
 
