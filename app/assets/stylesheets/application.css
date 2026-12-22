@@ -67,7 +67,6 @@ body {
 }
 
 /* フッター */
-body,
 .meow-header,
 .meow-footer {
   background-color: var(--meow-cream);
