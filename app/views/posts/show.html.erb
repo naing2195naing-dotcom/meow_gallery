@@ -34,6 +34,36 @@
       <%= simple_format(@post.body) %>
     </div>
 
+    <%= turbo_frame_tag "like_#{@post.id}" do %>
+      <div class="d-flex align-items-center gap-2 mb-4">
+
+        <% unless Current.user.guest? %>
+
+          <% if @post.likes.exists?(user_id: Current.user.id) %>
+
+            <%= button_to "♥ いいね解除",
+                  post_like_path(@post),
+                  method: :delete,
+                  class: "btn btn-danger" %>
+
+          <% else %>
+
+            <%= button_to "♡ いいね",
+                  post_like_path(@post),
+                  method: :post,
+                  class: "btn btn-outline-danger" %>
+
+          <% end %>
+
+        <% end %>
+
+        <span class="text-danger fw-bold">
+          <%= @post.likes.count %>件
+        </span>
+
+      </div>
+    <% end %>
+
     <% if Current.user == @post.user && !Current.user.guest? %>
       <div class="d-flex gap-2 mb-3">
         <%= link_to "編集する", edit_post_path(@post),

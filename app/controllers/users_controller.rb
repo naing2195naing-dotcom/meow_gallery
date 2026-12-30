@@ -1,11 +1,29 @@
 
 class UsersController < ApplicationController
-  before_action :set_user, only: %i[show edit update destroy]
+  before_action :set_user, only: %i[show edit update destroy following followers]
   before_action :ensure_correct_user, only: %i[edit update destroy]
   before_action :ensure_normal_user, only: %i[edit update destroy]
 
   def show
-  end
+end
+
+def following
+  @title = "フォロー一覧"
+  @users = @user.following
+                .with_attached_profile_image
+                .order(:name)
+
+  render :connections
+end
+
+def followers
+  @title = "フォロワー一覧"
+  @users = @user.followers
+                .with_attached_profile_image
+                .order(:name)
+
+  render :connections
+end
 
   def edit
   end

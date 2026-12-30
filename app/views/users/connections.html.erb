@@ -1,0 +1,61 @@
+<div class="container py-5">
+  <div class="meow-card mx-auto" style="max-width: 600px;">
+
+    <h2 class="fw-bold text-center mb-3">
+      <%= @title %> 🐾
+    </h2>
+
+    <p class="text-center text-muted mb-4">
+      <%= @user.name %> — <%= @users.size %>人
+    </p>
+
+    <% if @users.any? %>
+
+      <% @users.each do |user| %>
+
+        <div class="d-flex align-items-center gap-3 border-bottom py-3">
+
+          <% if user.profile_image.attached? %>
+            <%= image_tag user.profile_image,
+                          width: 55,
+                          height: 55,
+                          class: "rounded-circle",
+                          style: "object-fit: cover;",
+                          alt: "プロフィール画像" %>
+          <% else %>
+            <%= image_tag "no_image.png",
+                          width: 55,
+                          height: 55,
+                          class: "rounded-circle",
+                          style: "object-fit: cover;",
+                          alt: "デフォルトプロフィール画像" %>
+          <% end %>
+
+          <div class="flex-grow-1 fw-bold text-break">
+            <%= user.name %>
+          </div>
+
+          <%= link_to "プロフィール",
+                      user_path(user),
+                      class: "btn btn-outline-secondary btn-sm" %>
+
+        </div>
+
+      <% end %>
+
+    <% else %>
+
+      <div class="alert alert-light border text-center">
+        まだユーザーがいません。
+      </div>
+
+    <% end %>
+
+    <div class="mt-4">
+      <%= link_to "プロフィールに戻る",
+                  user_path(@user),
+                  class: "btn btn-outline-secondary w-100" %>
+    </div>
+
+  </div>
+</div>

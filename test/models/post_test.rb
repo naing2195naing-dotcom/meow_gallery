@@ -74,4 +74,26 @@ class PostTest < ActiveSupport::TestCase
     assert_not @post.valid?
     assert @post.errors[:image].any?
   end
+
+    test "should destroy likes when post is deleted" do
+    post = posts(:one)
+    like = likes(:one)
+
+    post.destroy!
+
+    assert_not Post.exists?(post.id)
+    assert_not Like.exists?(like.id)
+    assert_not Like.exists?(post_id: post.id)
+  end
+
+  test "should not destroy unrelated likes when post is deleted" do
+    post = posts(:one)
+    other_like = likes(:two)
+
+    post.destroy!
+
+    assert Like.exists?(other_like.id)
+    assert Post.exists?(posts(:two).id)
+    assert User.exists?(users(:one).id)
+  end
 end
