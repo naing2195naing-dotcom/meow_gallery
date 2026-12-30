@@ -214,7 +214,7 @@ Meow Galleryは、猫の写真を投稿・閲覧し、猫好きなユーザー�
 
 ### セキュリティ対策
 
-脆弱性が検出された8種類のGemを更新し、Bundler AuditおよびImportmap Auditによる再検査で脆弱性が検出されないことを確認しました。
+脆弱性が検出された9種類のGemを更新し、Bundler AuditおよびImportmap Auditによる再検査で脆弱性が検出されないことを確認しました。
 
 Gemの更新後に自動テスト、システムテスト、RuboCop、Brakemanを再実行し、すべて正常に完了しました。
 
