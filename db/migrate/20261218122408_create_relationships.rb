@@ -11,7 +11,7 @@ class CreateRelationships < ActiveRecord::Migration[8.1]
     end
 
     add_index :relationships,
-              [:follower_id, :followed_id],
+              [ :follower_id, :followed_id ],
               unique: true
 
     add_check_constraint :relationships,
